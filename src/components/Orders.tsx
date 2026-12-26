@@ -6,7 +6,8 @@ import { rupees, send } from "./ui";
 
 const WORDS: Record<string, string> = { PLACED: "Placed", ACCEPTED: "Accepted", PREPARING: "Cooking", OUT_FOR_DELIVERY: "On the way", DELIVERED: "Delivered", CANCELLED: "Cancelled" };
 const active = (o: OrderView) => o.status !== "DELIVERED" && o.status !== "CANCELLED";
-const when = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+// India time on both server and browser, so the first paint and the hydrated page agree.
+const when = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
 
 /** Past and current orders. "Order again" refills the slip through the normal checks, so today's rules still apply. */
 export function Orders({ initial }: { initial: OrderView[] }) {

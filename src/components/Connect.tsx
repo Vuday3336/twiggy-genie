@@ -70,7 +70,7 @@ export function Connect({ endpoint }: { endpoint: string }) {
             {tokens.map((t) => (
               <li key={t.id} style={{ gridTemplateColumns: "1fr auto auto" }}>
                 <span>{t.label}</span>
-                <span className="soft small">until {new Date(t.expires_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
+                <span className="soft small">until {new Date(t.expires_at).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric" })}</span>
                 <button className="btn plain" onClick={() => revoke(t.id)}>Revoke</button>
               </li>
             ))}

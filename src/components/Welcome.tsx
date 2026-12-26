@@ -148,7 +148,7 @@ export function Welcome({ areas }: { areas: Record<string, string[]> }) {
           <p className="tags">{["search_restaurants", "get_menu", "add_to_cart", "view_cart", "preview_order", "place_order", "track_order", "cancel_order"].map((t) => <code key={t}>{t}</code>)}</p>
         </div>
         <pre className="code">{`claude mcp add --transport http twiggy \\
-  https://your-twiggy/mcp \\
+  https://twiggy-genie-five-pied.vercel.app/mcp \\
   --header "Authorization: Bearer twg_..."
 
 > Find me something spicy under ₹300
