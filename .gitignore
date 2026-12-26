@@ -1,0 +1,12 @@
+node_modules
+.next
+.data
+data/raw
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+eval/*.log
+
+# Local editor and tool settings
+.claude
