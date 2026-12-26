@@ -13,7 +13,13 @@ export interface Db extends Queryable {
 
 async function openPostgres(url: string): Promise<Db> {
   const { default: pg } = await import("pg");
-  const pool = new pg.Pool({ connectionString: url, max: 5 });
+  // Hosted Postgres (Supabase, Neon) is reached over the internet, so the link is always encrypted. Their
+  // poolers present a certificate Node does not know by default, so unless the URL sets its own sslmode the
+  // certificate is not checked against a CA: the same behaviour as libpq's sslmode=require.
+  const host = new URL(url).hostname;
+  const local = host === "localhost" || host === "127.0.0.1" || host === "::1";
+  const ssl = local || /[?&]sslmode=/.test(url) ? undefined : { rejectUnauthorized: false };
+  const pool = new pg.Pool({ connectionString: url, max: 5, ssl });
   // Hosted Postgres drops idle connections; without a listener that error would stop the process.
   pool.on("error", (e) => console.warn("[db] idle connection dropped:", e.message));
   return {
